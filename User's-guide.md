@@ -40,7 +40,9 @@ If calibration using the image midpoint as the optical center does not give accu
 
 To use a known optical center location, select 'From camera data' in the 'Optical center' menu, set the location using the camera data panel in the properties panel of the movie clip editor and press 'Calibrate active camera'.
 
-To compute the optical center, first select 'From 3rd vanishing point' in the 'Optical center' menu, then  draw a line segment bundle corresponding to the third principal axis in the third grease pencil layer and finally hit 'Calibrate active camera'.
+To compute the optical center, first select 'From 3rd vanishing point' in the 'Optical center' menu, then  draw a line segment bundle corresponding to the third principal axis in the third grease pencil layer and finally hit 'Calibrate active camera'. The image below shows a third line segment bundle in blue
+
+[[images/third_vp.png]] 
 
 ### Single vanishing point calibration
 
