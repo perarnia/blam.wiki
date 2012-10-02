@@ -32,7 +32,7 @@ Once the line segment bundles have been drawn, you can choose which bundle shoul
 The optical center, or [principal point](http://en.wikipedia.org/wiki/Pinhole_camera_model), is where the optical axis intersects the image plane, i.e where a line through the middle of the lens would hit the image. In most cases, the optical center is in the middle of the image, but it might not be if an image is asymmetrically cropped for example. This can be hard to spot with the naked eye; only the first of the two images below has the optical center in the middle. 
 
 [[images/wire_cube_35mm.png]]
-[[images/wire_cube_35mm_off2.png]]
+[[images/wire_cube_35mm_offs2.png]]
 
 If calibration using the image midpoint as the optical center does not give accurate results, chances are the optical center is somewhere else. BLAM supports two methods of defining the location of the optical center in this case: either the location can be entered manually or computed based on a third line segment bundle. 
 
@@ -40,7 +40,7 @@ If calibration using the image midpoint as the optical center does not give accu
 
 To use a known optical center location, select 'From camera data' in the 'Optical center' menu, set the location using the camera data panel in the properties panel of the movie clip editor and press 'Calibrate active camera'.
 
-To compute the optical center, first select 'From 3rd vanishing point' in the 'Optical center' menu, then  draw a line segment bundle corresponding to the third principal axis on in the third grease pencil layer and finally hit 'Calibrate active camera'.
+To compute the optical center, first select 'From 3rd vanishing point' in the 'Optical center' menu, then  draw a line segment bundle corresponding to the third principal axis in the third grease pencil layer and finally hit 'Calibrate active camera'.
 
 ### Single vanishing point calibration
 

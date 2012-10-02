@@ -1,1 +1,1 @@
-Welcome to the blam wiki!
+To get started with BLAM, check out the [user's guide](https://github.com/stuffmatic/blam/wiki/User%27s-guide).
