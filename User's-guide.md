@@ -11,23 +11,54 @@ The test images used below can be downloaded [here](https://github.com/stuffmati
 
 Static camera calibration is the computation of focal length and camera orientation based on a single photo or movie frame (note that a calibrated camera can be moved freely as long as it is not rotated). This functionality is located in the tools panel of the Movie Clip Editor. BLAM needs some user input in order to perform calibration. This input is given as grease pencil line segment strokes (ctrl + D + left mouse button drag), drawn on top of the movie clip. Each of these line segments indicates the direction of a given coordinate axis (x, y or z). All line segments in a grease pencil layer must correspond to the same axis. From now on, such a collection of two or more segments corresponding to a given axis will be referred to as a line segment bundle. As an example, the green line segments in the image below form a line segment bundle. 
 
+[[images/bundle.png]]
+
 ### Calibration using two vanishing points
 
-To enable calibration using two vanishing points, select this option in the "Method" drop down box in the Static Camera Calibration panel: 
+To enable calibration using two vanishing points, select this option in the "Method" drop down box in the Static Camera Calibration panel. Select 'Image midpoint' as the optical center for now (the other two options are described in the next section): 
+
+[[images/two_point_calibration.png]]
 
 This calibration method computes the focal length and orientation of the active camera based on two line segment bundles (one bundle per grease pencil layer) corresponding to **perpendicular axis directions**, as in the image below. 
 
+[[images/bundles.png]]
+
 Once the line segment bundles have been drawn, you can choose which bundle should correspond to which axis using the two "Parallel to the" drop down boxes. To perform calibration, make sure there is an active camera and press the "Calibrate active camera" button. If the "Set background image" checkbox is checked, the movie clip will be set as the background for the 3D view camera when performing calibration. The image below shows the Blender grid floor seen through a camera calibrated using the two line segment bundles shown above 
+
+[[images/two_point_calibration_camera.png]]
+
+### Defining the optical center
+
+The optical center, or [principal point](http://en.wikipedia.org/wiki/Pinhole_camera_model), is where the optical axis intersects the image plane, i.e where a line through the middle of the lens would hit the image. In most cases, the optical center is in the middle of the image, but it might not be if an image is asymmetrically cropped for example. This can be hard to spot with the naked eye; only the first of the two images below has the optical center in the middle. 
+
+[[images/wire_cube_35mm.png]]
+[[images/wire_cube_35mm_off2.png]]
+
+If calibration using the image midpoint as the optical center does not give accurate results, chances are the optical center is somewhere else. BLAM supports two methods of defining the location of the optical center in this case: either the location can be entered manually or computed based on a third line segment bundle. 
+
+[[images/two_point_calibration_optical_center.png]]
+
+To use a known optical center location, select 'From camera data' in the 'Optical center' menu, set the location using the camera data panel in the properties panel of the movie clip editor and press 'Calibrate active camera'.
+
+To compute the optical center, first select 'From 3rd vanishing point' in the 'Optical center' menu, then  draw a line segment bundle corresponding to the third principal axis on in the third grease pencil layer and finally hit 'Calibrate active camera'.
 
 ### Single vanishing point calibration
 
 First of all, note that for single camera calibration to work, the focal length and camera type (or sensor size) must be known in advance and specified in the Camera Data panel of the movie clip editor. 
 
-To enable calibration using a single vanishing point, select this option in the "Method" drop down box in the Static Camera Calibration Panel:
+[[images/camera_data_panel.png]]
+
+To enable calibration using a single vanishing point, select this option in the "Method" drop down box in the 'Static Camera Calibration' panel:
+
+[[images/one_point_calibration.png]]
 
 This calibration method computes the orientation of the active camera based on a known focal length, one line segment bundle (from the first grease pencil layer) and an optional single line segment defining the horizon angle. This single line segment is taken from the second grease pencil layer, if "Compute from grease pencil stroke" is checked, otherwise the horizon tilt angle is set to zero. Single vanishing point calibration is useful for images where only one vanishing point can be established, like the image below, where lines in the directions of two out of three coordinate axes are parallel. The single line segment bundle is drawn red and the horizon line is green. 
 
+[[images/bundle_and_horizon.png]]
+
 The final camera orientation can be controlled by choosing an axis corresponding to the single line segment bundle (using the "Parallel to the" drop down box) and an axis defining the up direction, perpendicular to the horizon line (using the "Up axis" drop down box). If the "Set background image" checkbox is checked, the movie clip will be set as the background for the 3D view camera when performing calibration. The following image shows the grid floor seen through a camera calibrated using the line segment bundle and horizon line in the image above, along with a known focal length of 35 mm. 
+
+[[images/one_point_calibration_camera.png]]
 
 ### Problematic input images
 
@@ -53,9 +84,16 @@ Here are some things to keep in mind that could improve the accuracy of the cali
 
 The mesh reconstruction UI is in the Photo Modeling Tools panel in the tools section of the 3D view. 
 
+[[images/photo_modeling_panel.png]]
+
 The starting point when doing mesh reconstruction is the creation of a mesh with faces lining up with the faces to reconstruct when seen through the camera. What this mesh looks like from other angles doesn't matter. The following images illustrate what such an input mesh could look like. 
 
+[[images/house_mesh_cam.png]]
+[[images/house_mesh_side.png]]
+
 The input mesh must only consist of quad faces and all faces must be connected. Once a valid input mesh has been created, 3D reconstruction can be performed by pressing "Reconstruct 3D geometry". If "Separate faces" is checked, each face in the reconstructed mesh will have its own set of vertices. This can be useful to isolate and eliminate faces with large reconstruction errors. The image below shows the input mesh (selected) along with the 3D reconstruction. 
+
+[[images/reconstruction.png]]
 
 ### Getting accurate results
 
@@ -68,7 +106,7 @@ The input mesh must only consist of quad faces and all faces must be connected. 
 ## Photo based modeling
 
 The tools referred to below can be found in the Photo Modeling Tools panel in the tools section of the 3D view 
-
+[[images/photo_modeling_panel.png]]
 ### Moving vertices along the line of sight
 
 When creating 3D geometry to match geometry in a photo, it is usually a requirement that the vertices in the 3D mesh coincide with some features in the image, like corners for example. This means that when changing the 3D geometry, the vertices should not move when seen through the camera. The only way of moving a vertex in this fashion is along the line of sight. The line of sight of a vertex is the line passing through the camera origin, i.e the "eye", and the vertex.
