@@ -1,5 +1,5 @@
 ## Introduction
-BLAM is a camera calibration add-on for [Blender](http://www.blender.org/) and is meant to facilitate modeling based on photos or synthetic images rendered with a perspective projection camera. For some examples of what can be accomplished using BLAM, have a look at [this introduction video](http://vimeo.com/35153437).
+BLAM is a camera calibration add-on for [Blender](http://www.blender.org/) and is meant to facilitate modeling based on photos or synthetic images rendered with a perspective projection camera. For some examples of what can be accomplished using BLAM, have a look at [this introduction video](http://vimeo.com/35153437) and [this tutorial video](http://vimeo.com/35421849).
 
 With BLAM, you can
 * easily compute the orientation and focal length of the Blender camera based on a photo, so that 3D space as seen through the Blender camera matches that of the photo. This makes it easy to composite 3D objects into photos.
