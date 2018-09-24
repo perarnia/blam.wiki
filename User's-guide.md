@@ -1,4 +1,4 @@
-## Introduction
+## Introduction:
 BLAM is a camera calibration add-on for [Blender](http://www.blender.org/) and is meant to facilitate modeling based on photos or synthetic images rendered with a perspective projection camera. For some examples of what can be accomplished using BLAM, have a look at [this introduction video](http://vimeo.com/35153437) and [this tutorial video](http://vimeo.com/35421849).
 
 With BLAM, you can
